@@ -1,0 +1,90 @@
+<x-admin-layout>
+    <!-- Main Content -->
+    <div class="lg:ml-64 bg-gray-50 min-h-screen">
+        <!-- Header Section -->
+        <div class="bg-white shadow-sm border-b">
+            <div class="px-6 py-8">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h1 class="text-3xl font-bold text-gray-900 mb-2">Edit Kategori</h1>
+                        <p class="text-gray-600">Edit informasi kategori {{ $category->name }}</p>
+                    </div>
+                    <a href="{{ route('admin.categories.index') }}" class="bg-gray-600 hover:bg-gray-700 text-white px-6 py-3 rounded-lg font-medium transition-colors flex items-center">
+                        <svg class="h-5 w-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                        </svg>
+                        Kembali
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Form Section -->
+        <div class="px-6 py-6">
+            <div class="bg-white rounded-lg shadow-sm">
+                <!-- Form Header -->
+                <div class="px-6 py-4 border-b border-gray-200">
+                    <h2 class="text-lg font-semibold text-gray-900">Informasi Kategori</h2>
+                    <p class="text-sm text-gray-600 mt-1">Edit informasi kategori dengan benar</p>
+                </div>
+
+                <!-- Form Content -->
+                <form action="{{ route('admin.categories.update', $category) }}" method="POST" enctype="multipart/form-data" class="p-6 space-y-6">
+                    @csrf
+                    @method('PUT')
+                    <div>
+                        <label for="name" class="block text-sm font-medium text-gray-700 mb-2">Nama Kategori</label>
+                        <input type="text" id="name" name="name" value="{{ old('name', $category->name) }}" placeholder="Masukkan Nama Kategori"
+                               class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500 @error('name') border-red-500 @enderror">
+                        @error('name')
+                            <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                        @enderror
+                    </div>
+
+                    <div>
+                        <label for="description" class="block text-sm font-medium text-gray-700 mb-2">Deskripsi Kategori</label>
+                        <textarea id="description" name="description" rows="4" placeholder="Masukkan deskripsi kategori (opsional)"
+                                  class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500 @error('description') border-red-500 @enderror">{{ old('description', $category->description) }}</textarea>
+                        @error('description')
+                            <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                        @enderror
+                    </div>
+
+                    <div>
+                        <label for="image" class="block text-sm font-medium text-gray-700 mb-2">Gambar Kategori</label>
+                        @if($category->image)
+                            <div class="mb-2">
+                                <img src="{{ asset($category->image) }}" alt="{{ $category->name }}" class="h-20 w-20 object-cover rounded-lg">
+                                <p class="text-sm text-gray-500 mt-1">Gambar saat ini</p>
+                            </div>
+                        @endif
+                        <input type="file" id="image" name="image" accept="image/*"
+                               class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500 @error('image') border-red-500 @enderror">
+                        <p class="text-sm text-gray-500 mt-1">Biarkan kosong jika tidak ingin mengubah gambar</p>
+                        @error('image')
+                            <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                        @enderror
+                    </div>
+
+                    <div class="flex items-center">
+                        <input type="checkbox" id="is_active" name="is_active" value="1" {{ old('is_active', $category->is_active) ? 'checked' : '' }}
+                               class="h-4 w-4 text-green-600 focus:ring-green-500 border-gray-300 rounded">
+                        <label for="is_active" class="ml-2 block text-sm text-gray-900">
+                            Kategori Aktif
+                        </label>
+                    </div>
+
+                    <!-- Form Actions -->
+                    <div class="flex items-center justify-end space-x-4 pt-6 border-t border-gray-200">
+                        <a href="{{ route('admin.categories.index') }}" class="px-6 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 transition-colors">
+                            Kembali
+                        </a>
+                        <button type="submit" class="px-6 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg font-medium transition-colors">
+                            Update Kategori
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</x-admin-layout>
